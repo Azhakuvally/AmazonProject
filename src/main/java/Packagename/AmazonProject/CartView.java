@@ -10,7 +10,7 @@ public class CartView {
 	WebDriver driver ;
 	
 	@FindBy (xpath="//span[@class='a-button a-button-normal a-button-span12 a-button-primary sc-buy-box-ptc-button']")
-	private WebElement proceedtopayment ;
+private WebElement proceedtopayment ;
 	
     public CartView(WebDriver driver)
 	

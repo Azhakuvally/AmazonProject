@@ -8,22 +8,26 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.ss.util.NumberToTextConverter;
 import org.testng.annotations.DataProvider;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
-
+import UtilityPackage.RetryLogic;
+import UtilityPackage.ListenerLogic;
 //Proceeding to Payment
 
-
+@Listeners (ListenerLogic.class)
 public class TestCase3 extends BaseClass
 
 {
 
 	
-	@Test(dataProvider="Data")
+	@Test(dataProvider="Data",retryAnalyzer = RetryLogic.class)
 	
 	public void payment(String un,String pw) throws InterruptedException
 
 	{
-		
+		 HomePageofAmazon ob = new HomePageofAmazon (driver) ;
+			ob.HelloSignin(driver) ;
+			ob.signin() ;
 		Login_Page l1 = new Login_Page(driver) ;
 		
 		l1.username(un);
